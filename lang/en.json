@@ -1,0 +1,11 @@
+{
+    "ITEM-PILES-ESCALATION": {
+        "Columns": {
+            "Extras": "Extras"
+        },
+        "Warnings": {
+            "TemplateAlreadyPresent": "{actor} already has a unit template. Remove it before taking another.",
+            "TemplateMultiple": "{actor} can only take one unit template at a time."
+        }
+    }
+}

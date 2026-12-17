@@ -1,0 +1,52 @@
+{
+    "id": "item-piles-escalation",
+    "title": "Item Piles: Escalation",
+    "description": "Adds support for the ESCALATION : Locked & Loaded system to the Item Piles module.",
+    "version": "1.2.0",
+    "compatibility": {
+        "minimum": "14",
+        "verified": "14"
+    },
+    "authors": [
+        {
+            "name": "Mantis"
+        }
+    ],
+    "relationships": {
+        "systems": [
+            {
+                "id": "escalation",
+                "type": "system",
+                "compatibility": {
+                    "minimum": "0.89",
+                    "verified": "0.89"
+                }
+            }
+        ],
+        "requires": [
+            {
+                "id": "item-piles",
+                "type": "module",
+                "manifest": "https://github.com/fantasycalendar/FoundryVTT-ItemPiles/releases/latest/download/module.json",
+                "compatibility": {
+                    "minimum": "3.3.0",
+                    "verified": "3.3.4"
+                }
+            }
+        ]
+    },
+    "esmodules": [
+        "scripts/module.js"
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        }
+    ],
+    "socket": true,
+    "url": "https://github.com/LDMonay/item-piles-escalation",
+    "manifest": "https://github.com/LDMonay/item-piles-escalation/releases/latest/download/module.json",
+    "download": "https://github.com/LDMonay/item-piles-escalation/releases/download/v1.2.0/module.zip"
+}

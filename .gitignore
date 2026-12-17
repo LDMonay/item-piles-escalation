@@ -1,0 +1,12 @@
+# IDE
+.idea/
+.vs/
+.vscode/
+*.code-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Release archives
+*.zip
