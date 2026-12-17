@@ -19,4 +19,4 @@ Item Piles is now system-agnostic: it needs a separate integration module for ea
    https://github.com/LDMonay/item-piles-escalation/releases/latest/download/module.json
    ```
 
-3. Enable **Token Action HUD Escalation** in your world. Token Action HUD Core detects the Escalation system on its own.
+3. Enable **Item Piles ESCALATION** in your world. Item Piles detects the ESCALATION system on its own.
