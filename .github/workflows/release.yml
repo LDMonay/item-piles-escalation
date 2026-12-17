@@ -1,0 +1,54 @@
+name: Release Creation
+
+on:
+    release:
+        types: [published]
+
+env:
+    node_version: 22
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.node_version }}
+
+            # No build step: catch a broken script or manifest before it ships.
+            - name: Check scripts and JSON
+              run: |
+                  node --check scripts/module.js
+                  node --check tools/release-manifest.mjs
+                  for file in module.json lang/*.json; do
+                      node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$file"
+                  done
+
+            # Stage only the files Foundry needs, so module.json sits at the root of the archive.
+            - name: Stage module files in dist/
+              run: |
+                  mkdir dist
+                  cp -r module.json scripts lang README.md dist/
+                  if [ -f LICENSE ]; then cp LICENSE dist/; fi
+
+            # Point the manifest at this release: version from the tag, download link to this release's zip.
+            - name: Set version and links in module.json
+              run: node ./tools/release-manifest.mjs "$TAG" "$REPOSITORY_URL"
+              env:
+                  TAG: ${{ github.event.release.tag_name }}
+                  REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+
+            - name: Create module.zip
+              run: cd dist && zip -qr ../module.zip .
+
+            - name: Attach files to the release
+              run: gh release upload "$TAG" dist/module.json module.zip --clobber
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  TAG: ${{ github.event.release.tag_name }}

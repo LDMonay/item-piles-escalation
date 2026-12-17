@@ -8,5 +8,6 @@
 Thumbs.db
 .DS_Store
 
-# Release archives
+# Release staging and archives
+dist/
 *.zip
